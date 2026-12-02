@@ -44,16 +44,18 @@ export const PRICE_MIN = 1;
 export const PRICE_MAX = 15;
 
 // Word value: sum of letter values x length bonus x rarity bonus, plus a craft bonus per letter.
+// Length and rarity pay more than in v1: long words and rare letters must beat spamming
+// short 4–5 letter words, or the market's interesting decision disappears.
 export function lengthMultiplier(len) {
   if (len <= 3) return 1.0;
-  if (len === 4) return 1.2;
-  if (len === 5) return 1.5;
-  if (len === 6) return 1.8;
-  if (len === 7) return 2.2;
-  return 2.6;
+  if (len === 4) return 1.25;
+  if (len === 5) return 1.6;
+  if (len === 6) return 2.0;
+  if (len === 7) return 2.4;
+  return 2.9;
 }
 export const CRAFT_BONUS_PER_LETTER = 2;
-export const RARITY_MULTIPLIER = 1.25; // word holds a letter worth 8+
+export const RARITY_MULTIPLIER = 1.4; // word holds a letter worth 8+
 export const WORD_VALUE_SCALE = 2.5; // a sold word must pay clearly more than its letters cost
 
 export function wordValue(word) {

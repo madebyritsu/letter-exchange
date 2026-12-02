@@ -42,10 +42,12 @@ function renderMarket(state) {
     btn.dataset.tileId = String(tile.id);
     const price = document.createElement('span');
     price.className = 'price';
-    price.textContent = `${tile.price}`;
+    price.textContent = `${tile.price}c`;
     const delta = document.createElement('span');
-    delta.className = `delta ${tile.moved > 0 ? 'up' : tile.moved < 0 ? 'down' : ''}`;
-    delta.textContent = tile.moved > 0 ? '▲' : tile.moved < 0 ? '▼' : '·';
+    if (tile.moved !== 0) {
+      delta.className = `delta ${tile.moved > 0 ? 'up' : 'down'}`;
+      delta.textContent = tile.moved > 0 ? '▲' : '▼';
+    }
     wrap.append(btn, price, delta);
     box.append(wrap);
   }
