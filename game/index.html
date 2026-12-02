@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Letter Exchange — Buy Letters, Spell Words, Sell Them</title>
+<link rel="stylesheet" href="src/style.css">
+</head>
+<body>
+<div id="stage">
+  <header id="hud">
+    <div class="brand">LETTER <span>EXCHANGE</span></div>
+    <div class="kpis">
+      <div class="kpi"><span class="kpi-label">DAY</span><span class="kpi-value" id="hud-day">DAY 1 / 10</span></div>
+      <div class="kpi"><span class="kpi-label">COINS</span><span class="kpi-value gold" id="hud-coins">60</span></div>
+      <div class="kpi"><span class="kpi-label">TARGET</span><span class="kpi-value" id="hud-target">90</span></div>
+      <div class="kpi"><span class="kpi-label">WORDS SOLD</span><span class="kpi-value" id="hud-words">0</span></div>
+      <div class="kpi"><span class="kpi-label">BEST WORD</span><span class="kpi-value" id="hud-best">—</span></div>
+    </div>
+    <div class="hud-btns">
+      <button type="button" id="sound-btn" class="mini-btn">SOUND ON</button>
+      <button type="button" id="help-btn" class="mini-btn">HOW TO PLAY</button>
+    </div>
+  </header>
+
+  <main id="board">
+    <section id="market-panel" aria-label="Letter market">
+      <h2>LETTER MARKET <span class="panel-sub">prices move after every deal</span></h2>
+      <div id="market"></div>
+      <p id="market-note"></p>
+    </section>
+
+    <section id="side-panel">
+      <div class="side-block">
+        <h2>YOUR RACK</h2>
+        <div id="rack"></div>
+      </div>
+      <div class="side-block">
+        <h2>YOUR WORD</h2>
+        <div id="tray"></div>
+        <p id="word-value" class="word-value">WORD VALUE: —</p>
+        <div class="actions">
+          <button type="button" id="sell-btn" class="cta" disabled>SELL WORD</button>
+          <button type="button" id="clear-btn" class="ghost" disabled>CLEAR</button>
+          <button type="button" id="endday-btn" class="navy">END DAY ▶</button>
+        </div>
+        <p class="keys">Click or type A–Z to spell · Enter sells · Esc clears</p>
+      </div>
+    </section>
+  </main>
+
+  <div id="feedback" class="feedback" role="status"></div>
+
+  <div id="howto" class="overlay">
+    <div class="card">
+      <h1>LETTER EXCHANGE</h1>
+      <p class="tagline">Buy letters. Spell words. Sell them before the market turns.</p>
+      <ol class="steps">
+        <li><b>1 · BUY</b> — Click a market tile to buy its letter. Start with 60 coins.</li>
+        <li><b>2 · SPELL</b> — Click rack letters (or type A–Z) to build a word of 3–8 letters. Its value shows live.</li>
+        <li><b>3 · SELL</b> — Press SELL (or Enter). A real word pays its value in coins; a fake word pays nothing.</li>
+      </ol>
+      <p class="twist"><b>THE TWIST — prices move.</b> Buy a letter and every twin still on the board gets pricier (▲). Ignore a letter and it gets cheaper at the end of the day (▼). Buy low, spell big: long words and rare letters pay the most.</p>
+      <p class="rules">10 days. Each day ends with END DAY. Beat the wealth target — 360 coins by Day 10 — to become MARKET MASTER. Controls: mouse + keyboard. Sound: Web Audio, toggle top right.</p>
+      <button type="button" id="start-btn" class="cta big">START TRADING</button>
+      <button type="button" id="howto-close" class="ghost">CLOSE</button>
+    </div>
+  </div>
+
+  <div id="end" class="overlay hidden">
+    <div class="card">
+      <h1 id="end-rank">MARKET MASTER</h1>
+      <p class="tagline" id="end-wealth">412 COINS</p>
+      <p class="rules" id="end-target">Target was 360 — TARGET MET!</p>
+      <p class="rules" id="end-words">14 words sold</p>
+      <p class="rules" id="end-earned">534 coins earned from words</p>
+      <p class="rules" id="end-best">Best word: "EXCHANGE" for 187</p>
+      <p class="twist" id="end-note"></p>
+      <button type="button" id="again-btn" class="cta big">PLAY AGAIN</button>
+    </div>
+  </div>
+</div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
